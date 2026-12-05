@@ -41,6 +41,8 @@ button.addEventListener("click", () => uiSounds.play("click"));
 
 Get the complete commercial studio archive on Whop: **[Get Pro Pack ($29)](https://whop.com/khang-le/soniclaunch-pro-saas-audio-ui-sound-kit)**
 
+**Bundle & Save $13:** Pair SonicLaunch Pro with **[ShaderLoop Pro](https://khanglvm.github.io/shaderloop/)** (12 loop-exact 4K/60fps GPU hero backgrounds + React/vanilla player) in the **[DevCraft Studio Bundle ($45 one-time)](https://whop.com/khang-le/devcraft-studio-bundle-soniclaunch-pro-shaderloop-pro/)**.
+
 - **12 full-length studio soundtracks** in both 44.1 kHz WAV masters and 320k MP3 (`-14 LUFS`) across 4 moods (Product Launch, Deep Focus, AI & Future Tech, Founder Story)
 - **18 UI micro-interaction SFX** in both WAV and MP3 (clicks, toggles, switches, tabs, modal whooshes, payment ka-ching, toasts, errors, notifications, drag-drop, AI completion sparkle)
 - **Commercial Lifetime License** covering unlimited personal and client software, SaaS apps, websites, podcasts, and launch trailers
