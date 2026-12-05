@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SonicLaunch — Studio Audio &amp; UI Sound Kit for Shipping Software</title>
+  <meta name="description" content="12 mastered launch soundtracks (-14 LUFS), 18 tactile UI micro-interaction sounds, and a zero-dependency TypeScript Web Audio engine for SaaS products and demos." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --canvas: #F5F5F7;
+      --surface: #FFFFFF;
+      --surface-muted: #EFEFF2;
+      --ink: #1D1D1F;
+      --ink-secondary: #515154;
+      --ink-muted: #6E6E73;
+      --border: #E5E5EA;
+      --accent: #0071E3;
+      --accent-hover: #005BB8;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(245, 245, 247, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      gap: 20px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -0.015em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: var(--ink-secondary);
+      font-size: 14px;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 140ms ease, transform 80ms ease, box-shadow 140ms ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 1px 2px rgba(0, 113, 227, 0.2);
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+      box-shadow: 0 1px 2px rgba(29, 29, 31, 0.05);
+    }
+    .btn-secondary:hover { background: var(--surface-muted); }
+    .btn-sm { padding: 7px 13px; font-size: 13px; }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 56px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 4.4vw, 48px);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+    .hero p {
+      font-size: 17px;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+      margin-bottom: 28px;
+      max-width: 520px;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .hero-frame {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 10px;
+      box-shadow: 0 10px 30px rgba(29, 29, 31, 0.06);
+    }
+    .hero-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: var(--radius-md);
+      object-fit: cover;
+    }
+
+    /* Sections */
+    section {
+      padding: 60px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    h2 {
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    /* Tracklist */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .track-row {
+      display: grid;
+      grid-template-columns: 44px 1.3fr 140px 1fr 90px 80px;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .track-row:last-child { border-bottom: none; }
+    .track-row.playing { background: #F0F6FD; }
+    .play-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 120ms ease, color 120ms ease;
+    }
+    .play-btn:hover, .track-row.playing .play-btn {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    .track-title {
+      font-weight: 500;
+      font-size: 15px;
+    }
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .progress-wrap {
+      height: 6px;
+      background: var(--surface-muted);
+      border-radius: 99px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 80ms linear;
+    }
+    .tier-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--canvas);
+      color: var(--ink-secondary);
+      text-align: center;
+    }
+    .tier-tag.pro {
+      background: #EEF5FC;
+      border-color: #C7DFF9;
+      color: var(--accent);
+    }
+
+    /* Soundboard */
+    .sfx-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 12px;
+    }
+    .sfx-pad {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(29, 29, 31, 0.06);
+      transition: border-color 120ms ease, box-shadow 80ms ease, transform 80ms ease;
+    }
+    .sfx-pad:hover { border-color: #C5C5CC; }
+    .sfx-pad:active, .sfx-pad.fired {
+      transform: translateY(1px);
+      box-shadow: inset 0 1px 3px rgba(29, 29, 31, 0.14);
+      border-color: var(--accent);
+    }
+    .sfx-pad-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .sfx-name {
+      font-weight: 500;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    /* Code block */
+    .code-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .code-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: #FAFAFC;
+    }
+    pre {
+      padding: 18px 20px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--ink);
+    }
+    .feature-list {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: var(--ink-secondary);
+      font-size: 14px;
+    }
+    .feature-list svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--accent);
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .price-card.featured {
+      border-color: var(--accent);
+      box-shadow: 0 8px 28px rgba(0, 113, 227, 0.08);
+    }
+    .price-val {
+      font-size: 38px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      margin: 8px 0 6px;
+    }
+    .price-val span {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+
+    /* Footer */
+    footer {
+      padding: 36px 0 48px;
+      color: var(--ink-muted);
+      font-size: 13px;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid, .code-grid, .pricing-grid { grid-template-columns: 1fr; }
+      .track-row { grid-template-columns: 40px 1fr 70px; }
+      .track-row .hide-sm { display: none; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/>
+        </svg>
+        SonicLaunch
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#soundtracks">Soundtracks</a>
+        <a href="#soundboard">UI Soundboard</a>
+        <a href="#engine">Web Audio Engine</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="mute-toggle" class="btn btn-secondary btn-sm" type="button" aria-pressed="false">Sound On</button>
+        <a class="btn btn-primary btn-sm" href="#pricing">Get Pro — $29</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>Sound design for shipping software.</h1>
+          <p>
+            Mastered launch soundtracks, tactile UI micro-interaction sounds, and a tiny zero-dependency TypeScript Web Audio engine. Built for Product Hunt launches, SaaS demos, and interfaces that feel responsive.
+          </p>
+          <div class="hero-cta">
+            <a id="hero-buy-btn" class="btn btn-primary" href="https://whop.com/khang-le/soniclaunch-pro-saas-audio-ui-sound-kit" target="_blank" rel="noopener">Get Pro Pack — $29 lifetime</a>
+            <a class="btn btn-secondary" href="https://github.com/khanglvm/soniclaunch" target="_blank" rel="noopener">Free Lite on GitHub</a>
+          </div>
+          <div class="hero-meta">
+            <span>-14 LUFS mastered</span>
+            <span>WAV + MP3 320k</span>
+            <span>No subscription</span>
+            <span>Commercial license</span>
+          </div>
+        </div>
+        <div class="hero-frame">
+          <img src="./hero-studio.png" width="1280" height="720" alt="Minimalist aluminum audio synthesizer module and acoustic sphere on a limestone studio desk" />
+        </div>
+      </div>
+    </section>
+
+    <section id="soundtracks">
+      <div class="container">
+        <div class="section-head">
+          <h2>Launch Soundtracks</h2>
+          <div class="filter-bar" id="mood-filters" role="group" aria-label="Filter soundtracks by mood">
+            <button class="filter-btn active" data-mood="All" type="button">All</button>
+            <button class="filter-btn" data-mood="Product Launch" type="button">Product Launch</button>
+            <button class="filter-btn" data-mood="Deep Focus" type="button">Deep Focus</button>
+            <button class="filter-btn" data-mood="AI & Future Tech" type="button">AI &amp; Future Tech</button>
+            <button class="filter-btn" data-mood="Founder Story" type="button">Founder Story</button>
+          </div>
+        </div>
+        <div class="card" id="track-list" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="soundboard">
+      <div class="container">
+        <div class="section-head">
+          <h2>UI Micro-Interaction Soundboard</h2>
+          <span class="mono">Click any pad to audition live via Web Audio API</span>
+        </div>
+        <div class="sfx-grid" id="sfx-grid"></div>
+      </div>
+    </section>
+
+    <section id="engine">
+      <div class="container code-grid">
+        <div>
+          <h2>Drop-in TypeScript Web Audio Engine</h2>
+          <p style="color: var(--ink-secondary); margin-top: 12px;">
+            Audio tags lag on rapid clicks and trigger autoplay warnings. The included MIT-licensed engine decodes buffers directly into AudioContext with micro-pitch humanization and saved mute state.
+          </p>
+          <ul class="feature-list">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Zero runtime dependencies; works in React, Next.js, Svelte, Vue, or vanilla TypeScript.</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Automatic pitch micro-jitter prevents repetitive clicks from sounding mechanical.</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Built-in localStorage mute persistence and safe browser autoplay unlock.</span>
+            </li>
+          </ul>
+        </div>
+        <div class="code-card">
+          <div class="code-head">
+            <span class="mono">soniclaunch.ts</span>
+            <button id="copy-code-btn" class="btn btn-secondary btn-sm" type="button">Copy snippet</button>
+          </div>
+          <pre id="code-snippet">import { createSoundKit } from "./soniclaunch";
+
+export const uiSounds = createSoundKit({
+  click:   { url: "/audio/click-crisp.mp3", volume: 0.6 },
+  success: { url: "/audio/success-chime.mp3", volume: 0.75 },
+  payment: { url: "/audio/payment-kaching.mp3", volume: 0.8 },
+  aiDone:  { url: "/audio/ai-complete.mp3", volume: 0.7 },
+});
+
+// Preload once on first pointer interaction
+await uiSounds.preload();
+
+// Trigger anywhere with sub-10ms Web Audio latency
+button.addEventListener("click", () => uiSounds.play("click"));</pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <h2>One-time license, zero subscription</h2>
+        </div>
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div>
+              <h3>Lite Starter</h3>
+              <div class="price-val">$0 <span>MIT open source</span></div>
+              <p style="color: var(--ink-secondary); font-size: 14px;">Test the Web Audio engine and starter sounds in your repository right away.</p>
+              <ul class="feature-list">
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Full TypeScript Web Audio Engine (MIT)</span></li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Two full launch soundtracks (MP3 320k)</span></li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Six core UI micro-interaction sounds (MP3)</span></li>
+              </ul>
+            </div>
+            <a class="btn btn-secondary" href="https://github.com/khanglvm/soniclaunch" target="_blank" rel="noopener">Download Lite on GitHub</a>
+          </div>
+
+          <div class="price-card featured">
+            <div>
+              <h3>Pro Studio Pack</h3>
+              <div class="price-val">$29 <span>one-time commercial license</span></div>
+              <p style="color: var(--ink-secondary); font-size: 14px;">Complete studio master library for unlimited personal and client software releases.</p>
+              <ul class="feature-list">
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>All twelve full-length soundtracks in 44.1 kHz WAV &amp; 320k MP3 (-14 LUFS)</span></li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>All eighteen UI micro-interaction SFX in WAV &amp; MP3</span></li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Zero-dependency TypeScript engine + commercial lifetime license</span></li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Instant ZIP download via Whop checkout</span></li>
+              </ul>
+            </div>
+            <a id="pro-buy-btn" class="btn btn-primary" href="https://whop.com/khang-le/soniclaunch-pro-saas-audio-ui-sound-kit" target="_blank" rel="noopener">Buy Pro Pack — $29</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>Built by <a href="https://khangle.dev" target="_blank" rel="noopener" style="text-decoration: underline;">Khang</a>. Soundtracks created with Google Lyria 3.5 &amp; mastered to -14 LUFS; UI SFX synthesized via custom DSP.</span>
+      <a href="https://github.com/khanglvm/soniclaunch" target="_blank" rel="noopener">GitHub Repository</a>
+    </div>
+  </footer>
+
+  <script>
+    const PLAY_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>';
+    const PAUSE_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+    const VOL_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
+
+    let catalog = { tracks: [], sfx: [] };
+    let activeMood = 'All';
+    let muted = false;
+    let currentAudio = null;
+    let currentSlug = null;
+    let audioCtx = null;
+    const sfxBuffers = new Map();
+
+    function getCtx() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    async function playSfx(url, el) {
+      if (muted) return;
+      el.classList.add('fired');
+      setTimeout(() => el.classList.remove('fired'), 160);
+      try {
+        const ctx = getCtx();
+        let buf = sfxBuffers.get(url);
+        if (!buf) {
+          const res = await fetch(url);
+          buf = await ctx.decodeAudioData(await res.arrayBuffer());
+          sfxBuffers.set(url, buf);
+        }
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        src.playbackRate.value = 1 + (Math.random() * 0.02 - 0.01);
+        src.connect(ctx.destination);
+        src.start(0);
+      } catch (e) {
+        new Audio(url).play().catch(() => {});
+      }
+    }
+
+    function stopCurrentTrack() {
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+        currentAudio = null;
+      }
+      currentSlug = null;
+      renderTracks();
+    }
+
+    function toggleTrack(track) {
+      if (currentSlug === track.slug && currentAudio) {
+        stopCurrentTrack();
+        return;
+      }
+      stopCurrentTrack();
+      if (muted) return;
+      const a = new Audio(track.preview);
+      currentAudio = a;
+      currentSlug = track.slug;
+      renderTracks();
+      a.addEventListener('timeupdate', () => {
+        const bar = document.querySelector(`[data-bar="${track.slug}"]`);
+        if (bar && a.duration) bar.style.width = `${(a.currentTime / a.duration) * 100}%`;
+      });
+      a.addEventListener('ended', stopCurrentTrack);
+      a.play().catch(() => {});
+    }
+
+    function renderTracks() {
+      const wrap = document.getElementById('track-list');
+      const items = activeMood === 'All'
+        ? catalog.tracks
+        : catalog.tracks.filter(t => t.mood === activeMood);
+      wrap.innerHTML = '';
+      for (const t of items) {
+        const playing = currentSlug === t.slug;
+        const row = document.createElement('div');
+        row.className = 'track-row' + (playing ? ' playing' : '');
+        row.innerHTML = `
+          <button class="play-btn" type="button" aria-label="${playing ? 'Stop' : 'Play'} ${t.title}">${playing ? PAUSE_SVG : PLAY_SVG}</button>
+          <div class="track-title">${t.title}</div>
+          <div class="mono hide-sm">${t.mood}</div>
+          <div class="progress-wrap hide-sm"><div class="progress-fill" data-bar="${t.slug}"></div></div>
+          <div class="mono hide-sm">${t.bpm} BPM</div>
+          <div class="tier-tag ${t.free ? '' : 'pro'}">${t.free ? 'Lite' : 'Pro'}</div>
+        `;
+        row.querySelector('.play-btn').addEventListener('click', () => toggleTrack(t));
+        wrap.appendChild(row);
+      }
+    }
+
+    function renderSfx() {
+      const grid = document.getElementById('sfx-grid');
+      grid.innerHTML = '';
+      for (const s of catalog.sfx) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sfx-pad';
+        btn.innerHTML = `
+          <div class="sfx-pad-top">
+            <span class="mono">${s.category}</span>
+            ${VOL_SVG}
+          </div>
+          <div class="sfx-name">${s.name}</div>
+          <div class="mono">${s.free ? 'Included in Lite' : 'Pro Pack'}</div>
+        `;
+        btn.addEventListener('click', () => playSfx(s.preview, btn));
+        grid.appendChild(btn);
+      }
+    }
+
+    document.getElementById('mood-filters').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-mood]');
+      if (!btn) return;
+      activeMood = btn.dataset.mood;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+      renderTracks();
+    });
+
+    document.getElementById('mute-toggle').addEventListener('click', (e) => {
+      muted = !muted;
+      e.target.textContent = muted ? 'Muted' : 'Sound On';
+      e.target.setAttribute('aria-pressed', String(muted));
+      if (muted) stopCurrentTrack();
+    });
+
+    document.getElementById('copy-code-btn').addEventListener('click', async (e) => {
+      const txt = document.getElementById('code-snippet').textContent;
+      await navigator.clipboard.writeText(txt).catch(() => {});
+      const prev = e.target.textContent;
+      e.target.textContent = 'Copied';
+      setTimeout(() => { e.target.textContent = prev; }, 1600);
+    });
+
+    fetch('./catalog.json')
+      .then(r => r.json())
+      .then(d => { catalog = d; renderTracks(); renderSfx(); });
+  </script>
+</body>
+</html>

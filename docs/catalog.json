@@ -1,0 +1,228 @@
+{
+  "tracks": [
+    {
+      "slug": "01-kinetic-launch",
+      "title": "Kinetic Launch",
+      "mood": "Product Launch",
+      "bpm": 118,
+      "free": true,
+      "preview": "./audio/01-kinetic-launch-preview.mp3"
+    },
+    {
+      "slug": "02-velvet-demo",
+      "title": "Velvet Demo",
+      "mood": "Product Launch",
+      "bpm": 112,
+      "free": false,
+      "preview": "./audio/02-velvet-demo-preview.mp3"
+    },
+    {
+      "slug": "03-spark-release",
+      "title": "Spark Release",
+      "mood": "Product Launch",
+      "bpm": 124,
+      "free": false,
+      "preview": "./audio/03-spark-release-preview.mp3"
+    },
+    {
+      "slug": "04-glass-focus",
+      "title": "Glass Focus",
+      "mood": "Deep Focus",
+      "bpm": 88,
+      "free": true,
+      "preview": "./audio/04-glass-focus-preview.mp3"
+    },
+    {
+      "slug": "05-morning-sprint",
+      "title": "Morning Sprint",
+      "mood": "Deep Focus",
+      "bpm": 94,
+      "free": false,
+      "preview": "./audio/05-morning-sprint-preview.mp3"
+    },
+    {
+      "slug": "06-paper-studio",
+      "title": "Paper Studio",
+      "mood": "Deep Focus",
+      "bpm": 82,
+      "free": false,
+      "preview": "./audio/06-paper-studio-preview.mp3"
+    },
+    {
+      "slug": "07-neural-pulse",
+      "title": "Neural Pulse",
+      "mood": "AI & Future Tech",
+      "bpm": 108,
+      "free": false,
+      "preview": "./audio/07-neural-pulse-preview.mp3"
+    },
+    {
+      "slug": "08-vector-horizon",
+      "title": "Vector Horizon",
+      "mood": "AI & Future Tech",
+      "bpm": 116,
+      "free": false,
+      "preview": "./audio/08-vector-horizon-preview.mp3"
+    },
+    {
+      "slug": "09-silicon-drift",
+      "title": "Silicon Drift",
+      "mood": "AI & Future Tech",
+      "bpm": 100,
+      "free": false,
+      "preview": "./audio/09-silicon-drift-preview.mp3"
+    },
+    {
+      "slug": "10-founder-notes",
+      "title": "Founder Notes",
+      "mood": "Founder Story",
+      "bpm": 96,
+      "free": false,
+      "preview": "./audio/10-founder-notes-preview.mp3"
+    },
+    {
+      "slug": "11-clear-water",
+      "title": "Clear Water",
+      "mood": "Founder Story",
+      "bpm": 102,
+      "free": false,
+      "preview": "./audio/11-clear-water-preview.mp3"
+    },
+    {
+      "slug": "12-evening-ship",
+      "title": "Evening Ship",
+      "mood": "Founder Story",
+      "bpm": 90,
+      "free": false,
+      "preview": "./audio/12-evening-ship-preview.mp3"
+    }
+  ],
+  "sfx": [
+    {
+      "slug": "click-crisp",
+      "name": "Crisp Click",
+      "category": "Interaction",
+      "free": true,
+      "preview": "./audio/sfx-click-crisp.mp3"
+    },
+    {
+      "slug": "click-soft",
+      "name": "Soft Tap",
+      "category": "Interaction",
+      "free": true,
+      "preview": "./audio/sfx-click-soft.mp3"
+    },
+    {
+      "slug": "hover-tick",
+      "name": "Hover Tick",
+      "category": "Interaction",
+      "free": true,
+      "preview": "./audio/sfx-hover-tick.mp3"
+    },
+    {
+      "slug": "toggle-on",
+      "name": "Toggle On",
+      "category": "Controls",
+      "free": true,
+      "preview": "./audio/sfx-toggle-on.mp3"
+    },
+    {
+      "slug": "toggle-off",
+      "name": "Toggle Off",
+      "category": "Controls",
+      "free": false,
+      "preview": "./audio/sfx-toggle-off.mp3"
+    },
+    {
+      "slug": "switch-snap",
+      "name": "Switch Snap",
+      "category": "Controls",
+      "free": false,
+      "preview": "./audio/sfx-switch-snap.mp3"
+    },
+    {
+      "slug": "tab-select",
+      "name": "Tab Select",
+      "category": "Navigation",
+      "free": false,
+      "preview": "./audio/sfx-tab-select.mp3"
+    },
+    {
+      "slug": "modal-open",
+      "name": "Modal Open",
+      "category": "Navigation",
+      "free": false,
+      "preview": "./audio/sfx-modal-open.mp3"
+    },
+    {
+      "slug": "modal-close",
+      "name": "Modal Close",
+      "category": "Navigation",
+      "free": false,
+      "preview": "./audio/sfx-modal-close.mp3"
+    },
+    {
+      "slug": "copy-confirm",
+      "name": "Copy Confirm",
+      "category": "Feedback",
+      "free": true,
+      "preview": "./audio/sfx-copy-confirm.mp3"
+    },
+    {
+      "slug": "success-chime",
+      "name": "Success Chime",
+      "category": "Feedback",
+      "free": true,
+      "preview": "./audio/sfx-success-chime.mp3"
+    },
+    {
+      "slug": "payment-kaching",
+      "name": "Payment Ding",
+      "category": "Commerce",
+      "free": false,
+      "preview": "./audio/sfx-payment-kaching.mp3"
+    },
+    {
+      "slug": "toast-info",
+      "name": "Toast Info",
+      "category": "Feedback",
+      "free": false,
+      "preview": "./audio/sfx-toast-info.mp3"
+    },
+    {
+      "slug": "warning-pulse",
+      "name": "Warning Pulse",
+      "category": "Feedback",
+      "free": false,
+      "preview": "./audio/sfx-warning-pulse.mp3"
+    },
+    {
+      "slug": "error-thud",
+      "name": "Error Thud",
+      "category": "Feedback",
+      "free": false,
+      "preview": "./audio/sfx-error-thud.mp3"
+    },
+    {
+      "slug": "notification-pop",
+      "name": "Notification Pop",
+      "category": "Messaging",
+      "free": false,
+      "preview": "./audio/sfx-notification-pop.mp3"
+    },
+    {
+      "slug": "drag-drop",
+      "name": "Drag Drop",
+      "category": "Interaction",
+      "free": false,
+      "preview": "./audio/sfx-drag-drop.mp3"
+    },
+    {
+      "slug": "ai-complete",
+      "name": "AI Complete",
+      "category": "AI States",
+      "free": false,
+      "preview": "./audio/sfx-ai-complete.mp3"
+    }
+  ]
+}
