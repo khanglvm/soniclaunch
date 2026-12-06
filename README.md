@@ -52,3 +52,15 @@ Get the complete commercial studio archive on Whop: **[Get Pro Pack ($29)](https
 The studio soundtracks were created with Google Lyria 3.5 and mastered to `-14 LUFS` with FFmpeg. All UI micro-interaction sounds were synthesized programmatically via custom Python DSP. The TypeScript engine and interactive soundboard were built specifically for modern web apps.
 
 Built by [Khang](https://khangle.dev).
+
+---
+
+### More Creator & Developer Kits
+- **[DevCraft Studio Bundle ($45, save $13)](https://whop.com/khang-le/devcraft-studio-bundle-soniclaunch-pro-shaderloop-pro/)** - SonicLaunch Pro + ShaderLoop Pro combined
+- **[3D Creator Studio Bundle ($59, save $28)](https://whop.com/khang-le/3d-creator-studio-bundle-studiolume-terrakit-formaprops/)** - StudioLume Pro + TerraKit Pro + FormaProps Pro together
+- **[ShaderLoop](https://khanglvm.github.io/shaderloop/)** - 12 loop-exact 4K/60fps GPU hero backgrounds + React/vanilla player
+- **[ClipVault](https://khanglvm.github.io/clipvault/)** - 36 UCS v8.2 48kHz/24-bit editing SFX + 12 Content-ID-safe music beds
+- **[StudioLume](https://khanglvm.github.io/studiolume/)** - 24 GPU-rendered 4K Radiance 32-bit `.hdr` studio lighting domes for Blender Cycles, Three.js & R3F
+- **[TerraKit](https://khanglvm.github.io/terrakit/)** - 12 hydraulically eroded 16-bit terrain heightmaps & RGBA splatmaps for UE5, Unity, Godot & Blender
+- **[FormaProps](https://khanglvm.github.io/formaprops/)** - 16 watertight parametric hard-surface 3D props (GLB, FBX, OBJ, STL, `.blend`, `.forma`)
+- **[AtelierPrint Vol. 1](https://khanglvm.github.io/atelierprint/)** - 6 minimalist architectural wall art prints at true 300 DPI across 5 frame ratios
