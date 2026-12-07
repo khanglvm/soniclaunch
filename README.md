@@ -2,7 +2,7 @@
 
 Studio-mastered launch soundtracks, tactile UI micro-interaction sounds, and a zero-dependency TypeScript Web Audio engine for SaaS products, indie apps, and launch videos.
 
-**[Live Interactive Soundboard & Audio Previews](https://khanglvm.github.io/soniclaunch/)** | **[Get the Full Pro Studio Pack ($29 lifetime)](https://whop.com/khang-le/soniclaunch-pro-saas-audio-ui-sound-kit)**
+**[Live Interactive Soundboard & Audio Previews](https://khanglvm.github.io/soniclaunch/)** | **[Free MIT Starter Pack ($0 on Whop)](https://whop.com/khang-le/soniclaunch-free-starter-web-audio-ui-sfx-engine-2-launch-tracks-mit/)** | **[Get the Full Pro Studio Pack ($29 lifetime)](https://whop.com/khang-le/soniclaunch-pro-saas-audio-ui-sound-kit)**
 
 ## Why SonicLaunch
 
